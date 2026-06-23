@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Core, Fifty Brands — B2B2C EV App Revamp · Case Study</title>
+  <meta name="description" content="How Swati Porwal led a ground-up revamp of a B2B2C EV charging consumer app — redesigning every major flow, introducing auto-charge and trip planning, and making 45–50 client builds a configuration exercise instead of a fork." />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="case-study.css" />
+</head>
+<body class="case-study">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot"></span>SWATI PORWAL</a>
+    <nav class="primary">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" class="active">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+  <main class="page">
+    <a class="back" href="../projects.html#ev-app">← Back to projects</a>
+    <p class="eyebrow">Product case study · B2B2C · Mobile · EMEA &amp; SEA</p>
+    <h1>One Core, Fifty Brands</h1>
+    <p class="subtitle">
+      A ground-up revamp of a consumer EV charging app — every major flow redesigned, session start
+      cut to auto-charge, and a plug-and-play architecture so 45–50 separately branded App Store
+      and Play Store builds share one stable core.
+    </p>
+
+    <div class="meta-row">
+      <div class="meta-item"><span class="ml">Role</span><span class="mv">Product Manager — discovery through launch</span></div>
+      <div class="meta-item"><span class="ml">Surface</span><span class="mv">B2B2C consumer mobile (iOS &amp; Android)</span></div>
+      <div class="meta-item"><span class="ml">Scale</span><span class="mv">45–50 branded apps · 50K+ MAU platform-wide</span></div>
+      <div class="meta-item"><span class="ml">Squad</span><span class="mv">2 design · 3 eng · 2 QA · 1 support</span></div>
+    </div>
+
+    <div class="links">
+      <a class="primary" href="../projects.html#ev-app">View on projects</a>
+      <a href="../case-studies/kazam-billing-case-study.html">Billing case study</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>20%+</strong><span>fewer UX support tickets</span></div>
+      <div class="stat"><strong>~0.5s → ms</strong><span>load on key interactions</span></div>
+      <div class="stat"><strong>~5%</strong><span>lower crash rate</span></div>
+      <div class="stat"><strong>45–50</strong><span>branded client apps</span></div>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h2>Problem</h2>
+        <p>
+          The old app had been patched together over time. The UI was inconsistent — different features
+          looked like they'd been built by different teams with no shared system. The frontend made
+          too many API calls, so several features loaded in around <b>0.5 seconds per interaction</b>
+          in a context where users are standing at a charger expecting instant feedback.
+        </p>
+        <p>
+          Any small product change required a full app update across every client's separate build,
+          triggering App Store and Play Store review cycles simultaneously — risk multiplied across
+          <b>45–50 deployments</b> at once.
+        </p>
+        <div class="callout">
+          App store reviews and support calls flagged the same themes: too slow, session kept stopping,
+          too many steps to start a charge. The problems were structural, not cosmetic.
+        </div>
+      </article>
+      <article class="card">
+        <h2>Solution</h2>
+        <p>
+          A ground-up revamp: every major flow redesigned, a simplified design system, performance
+          fixes sequenced first, and a <b>configurable plug-and-play core</b> so each client's branded
+          version became a configuration exercise — logo, colors, flow variables — on a stable
+          codebase instead of a fork from a patchy base.
+        </p>
+        <p>
+          Design finalization ran <b>2 months</b>; the first application shipped at <b>3 months</b>.
+          Both iOS and Android, separate codebases.
+        </p>
+        <div class="callout">
+          Session start · Trip planning · Cost-before-charge · Auto-charge · Configurable white-label core
+        </div>
+      </article>
+    </div>
+
+    <section>
+      <h2>The trigger</h2>
+      <p class="lead">
+        Multiple enterprise clients escalated with consistent feedback: the app felt glitchy, slow,
+        and incoherent — and it was affecting <b>their brand</b>, not just ours. That made it a
+        business priority, not just a product backlog item.
+      </p>
+    </section>
+
+    <section>
+      <h2>How I approached it</h2>
+      <p class="lead">
+        Before designing anything, I mapped the real problem. I read App Store and Play Store reviews,
+        categorized support ticket themes, ran user interviews, and sat on client feedback calls.
+      </p>
+      <div class="flow">
+        <div class="flow-step"><div class="num">01 · Discover</div><h3>Evidence</h3><p>Reviews, tickets, interviews, client calls — top three pains by volume.</p></div>
+        <div class="flow-step"><div class="num">02 · Prioritize</div><h3>Impact × effort</h3><p>Session reliability and load time first; deeper flows second.</p></div>
+        <div class="flow-step"><div class="num">03 · Redesign</div><h3>Every major flow</h3><p>Onboarding through support — one coherent design system.</p></div>
+        <div class="flow-step"><div class="num">04 · Platformize</div><h3>Configurable core</h3><p>Separate configuration from code for 45–50 branded builds.</p></div>
+      </div>
+      <p class="lead" style="margin-top:16px">
+        Top pain points by volume: <b>session start reliability</b>, <b>speed</b>, and <b>too many steps
+        to charge</b>.
+      </p>
+    </section>
+
+    <section class="prose">
+      <h2>What changed</h2>
+      <p class="lead">Every major flow was redesigned end to end:</p>
+      <div class="card">
+        <h3>Flows rebuilt</h3>
+        <ul class="clean">
+          <li><b>Onboarding</b> — cleaner first-run experience across white-label variants.</li>
+          <li><b>Charger discovery &amp; home</b> — faster, less cluttered entry to charging.</li>
+          <li><b>Session start</b> — introduced <b>auto-charge</b> to cut steps from arrival to active session.</li>
+          <li><b>Active charging screen</b> — clearer session state while the user waits.</li>
+          <li><b>Trip planning</b> — charger reliability signals, user reviews, amenities, estimated SoC at arrival.</li>
+          <li><b>Payments &amp; receipts</b> — <b>cost estimate before starting</b>, not only after.</li>
+          <li><b>Support</b> — in-app ticket creation tied to session context.</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <h3>Features added</h3>
+        <ul class="clean">
+          <li>Auto-charge flow (fewer taps from charger to session)</li>
+          <li>Revenue clarity — upfront cost estimate</li>
+          <li>Coupon support, sign-up and referral bonuses</li>
+          <li>Marketing content surface</li>
+          <li>Push notifications for session events</li>
+          <li>Simplified design system — consistent components, less visual noise</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key decision — configurable core</h2>
+      <p class="lead">
+        The most consequential decision was not a screen layout. It was making the interface
+        <b>configurable as plug-and-play</b>.
+      </p>
+      <table>
+        <thead><tr><th>Before</th><th>After</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Each client build = fork + rebuild from patchy base</td>
+            <td>Stable core + per-client configuration (logo, colors, flows)</td>
+          </tr>
+          <tr>
+            <td>New client = engineering project</td>
+            <td>New client = configuration exercise with predictable timeline</td>
+          </tr>
+          <tr>
+            <td>Eng effort consumed by white-label customization</td>
+            <td>Eng effort returned to core product quality</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout" style="margin-top:16px">
+        App Store and Play Store still require separate builds per client — that doesn't go away.
+        But separating configuration from code made each deployment dramatically shorter and lower-risk.
+      </div>
+    </section>
+
+    <section>
+      <h2>Outcomes</h2>
+      <div class="metrics-grid">
+        <div class="card">
+          <h2>User &amp; support</h2>
+          <div class="metric-row after"><span>UX-related support tickets</span><span>↓ at least 20%</span></div>
+          <div class="metric-row after"><span>Load time (key interactions)</span><span>~0.5s → ms</span></div>
+          <div class="metric-row after"><span>Crash rate</span><span>↓ ~5%, stable baseline</span></div>
+          <div class="metric-row after"><span>MAU post-launch</span><span>+2–5% initial uptick</span></div>
+        </div>
+        <div class="card">
+          <h2>Platform &amp; clients</h2>
+          <div class="metric-row after"><span>Enterprise escalations on app quality</span><span>Stopped</span></div>
+          <div class="metric-row after"><span>New client onboarding</span><span>Config, not rebuild</span></div>
+          <div class="metric-row"><span>Platform MAU</span><span>50K+ across deployments</span></div>
+          <div class="metric-row"><span>Revamp's growth role</span><span>Stemmed churn pressure</span></div>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:16px">
+        The 50K+ MAU figure reflects platform scale across all client deployments. The revamp's
+        contribution was stopping the churn pressure from a deteriorating experience — not a
+        step-change in growth.
+      </div>
+    </section>
+
+    <section>
+      <h2>Reflection</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h2>What I'd do differently</h2>
+          <p>
+            The 2-month design phase was tight for a product serving 45–50 client configurations.
+            Edge cases in how the configurable system handled different geographies surfaced
+            post-launch — I would have tested across the full range of client configs, not just
+            primary deployments.
+          </p>
+          <p>
+            I would also have included <b>subscription management</b> in initial scope. It surfaced
+            in discovery but was deprioritized on effort — in hindsight it mattered more to repeat
+            users than the estimate suggested.
+          </p>
+        </article>
+        <article class="card">
+          <h2>What it taught me</h2>
+          <p>
+            When you build a product that <b>45–50 other products depend on</b>, a UI revamp is a
+            platform decision. Every change is multiplied.
+          </p>
+          <p>
+            The discipline of deciding what belongs in the core versus what gets configured per
+            client is a different PM muscle than shipping a single consumer app — and it's the one
+            that made this revamp stick.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer">
+      Consumer mobile product for an EV charging network operating across EMEA and SEA. Product
+      visuals are proprietary; metrics are rounded. Separate iOS and Android codebases.
+    </p>
+  </main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="copy">© 2026 Swati Porwal</span>
+      <span class="footer-tag">Bengaluru · warm products, sharp platforms</span>
+    </div>
+    <div class="social">
+      <a href="https://linkedin.com/in/swatiporwal" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/swati145porwal" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:swatip25@iimklive.com">Email</a>
+      <a href="../Swati_Porwal_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</footer>
+<script src="../scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trust at Scale — Real-Time Billing Integrity · Case Study</title>
+  <meta name="description" content="How Swati Porwal led a real-time billing-integrity auditor for an EV charging network — turning reactive, manual dispute resolution into proactive, automated correction before money moved." />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="case-study.css" />
+</head>
+<body class="case-study">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot"></span>SWATI PORWAL</a>
+    <nav class="primary">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" class="active">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+  <main class="page">
+    <a class="back" href="../projects.html">← Back to projects</a>
+    <p class="eyebrow">Product case study · B2B SaaS · EV charging</p>
+    <h1>Trust at Scale</h1>
+    <p class="subtitle">
+      Anomaly detection and real-time reconciliation — a billing-integrity engine that catches and
+      corrects charger data anomalies <em>before</em> they ever reach a customer's bill.
+    </p>
+
+    <div class="meta-row">
+      <div class="meta-item"><span class="ml">Role</span><span class="mv">Product Manager — scoped &amp; owned end to end</span></div>
+      <div class="meta-item"><span class="ml">Surface</span><span class="mv">Enterprise billing platform (B2B SaaS)</span></div>
+      <div class="meta-item"><span class="ml">Scale</span><span class="mv">10+ enterprise · 50+ network clients</span></div>
+    </div>
+
+    <div class="links">
+      <a class="primary" href="https://www.linkedin.com/pulse/trust-scale-making-every-kwh-auditable-real-time-kazam-ev-adunc/" target="_blank" rel="noopener">Read the article ↗</a>
+      <a href="../case-studies/ev-app-revamp-case-study.html">EV app revamp</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><strong>30–50%</strong><span>fewer anomaly support calls</span></div>
+      <div class="stat"><strong>2–3 hrs → 0</strong><span>manual resolution per case</span></div>
+      <div class="stat"><strong>~5–10%</strong><span>revenue recovered from disputes</span></div>
+      <div class="stat"><strong>10+</strong><span>enterprise clients</span></div>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h2>Problem</h2>
+        <p>
+          When I took on the billing system, it was <b>reactive by design</b>. Transactions ran in real
+          time, but error resolution happened post-incident — after a customer had already been billed
+          incorrectly, after they'd called support, and after a tech engineer had spent 2–3 hours
+          manually tracing OCPP packets to find where the charger had sent bad data.
+        </p>
+        <p>
+          EV chargers are IoT devices, and they misbehave. A charger's meter starts counting when a
+          session begins and stops when energy delivery ends — ideally, <b>meter-stop − meter-start</b>
+          equals what's billed. In practice, chargers sent packets with stop values lower than start,
+          incorrect timestamps, or out-of-sequence data — any of which corrupts the record and bills
+          the customer wrong.
+        </p>
+        <div class="callout">
+          And the silent ones — customers who didn't call, just left a bad review — were never captured
+          at all.
+        </div>
+      </article>
+      <article class="card">
+        <h2>Solution</h2>
+        <p>
+          A silent auditor that sits inside the CMS and validates every OCPP packet as it flows in —
+          detecting anomalies, reconstructing the correct value, and writing it back <b>before billing
+          is triggered</b>.
+        </p>
+        <p>
+          The shift: from post-incident firefighting to proactive integrity. By the time the invoice is
+          generated, the data is already clean — most customers never have to notice, because the bill
+          is right the first time.
+        </p>
+        <div class="callout">
+          Real-time · Packet-level validation · Right-the-first-time billing · Zero manual tracing
+        </div>
+      </article>
+    </div>
+
+    <section>
+      <h2>The trigger</h2>
+      <p class="lead">
+        An enterprise client with roughly <b>1,500 chargers</b> was losing around <b>5% of monthly
+        revenue</b> to billing anomalies — money stuck in dispute, transactions not processing, or
+        consumers overpaying and demanding refunds. About <b>70% of their support calls</b> to us were
+        anomaly-related. They were angry. That made it a priority.
+      </p>
+    </section>
+
+    <section>
+      <h2>How I scoped it</h2>
+      <p class="lead">
+        I scoped and owned the problem end to end, breaking a hard, ambiguous problem into four
+        sequential steps — each de-risking the next. The hardest was the middle: catching a bad packet
+        <em>in real time</em>, before it touched billing.
+      </p>
+      <div class="flow">
+        <div class="flow-step"><div class="num">01 · Identify</div><h3>Root cause</h3><p>Confirmed the source was upstream — incorrect data coming off the chargers at the packet level.</p></div>
+        <div class="flow-step"><div class="num">02 · Flag</div><h3>Real-time flagging</h3><p>Catch bad packets as they enter the system, before they touch billing.</p></div>
+        <div class="flow-step"><div class="num">03 · Correct</div><h3>Correction logic</h3><p>Determine what the correct value should be, and write it back.</p></div>
+        <div class="flow-step"><div class="num">04 · Automate</div><h3>Reconciliation</h3><p>No human in the loop for standard cases — resolved before a ticket exists.</p></div>
+      </div>
+    </section>
+
+    <section class="prose">
+      <h2>How the system works</h2>
+      <p class="lead">
+        The auditor sits silently inside the CMS and watches every OCPP packet as it flows in. For each
+        packet, it checks three things:
+      </p>
+      <div class="card">
+        <h3>Three checks on every packet</h3>
+        <ul class="clean">
+          <li><b>Timestamp validity —</b> if a packet's timestamp is clearly wrong (in the past, out of sequence), the system overrides it with the absolute server-receipt time rather than the charger-reported time.</li>
+          <li><b>Meter value consistency —</b> if meter-stop is less than meter-start, or otherwise inconsistent with surrounding packets, the system decides whether it's a one-off or a pattern. A one-off is flagged and the correct consumption is interpolated from neighbouring packets; a persistent mismatch is recalculated from the charger's rated capacity and rounded to the nearest valid value.</li>
+          <li><b>Write-back —</b> corrections happen before billing is triggered. The session record is updated in real time, so by the time the invoice is generated, the data is already clean.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Key decisions &amp; trade-offs</h2>
+      <table>
+        <thead><tr><th>Decision</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Real-time correction over a human review loop</td>
+            <td>The initial design had a human approval step before any automated correction, as a safety check — and we launched it that way. It didn't work: it introduced delays, so billing was still held up and revenue sat unprocessed. We removed the human loop for standard anomaly types and kept it only for edge cases outside defined thresholds.</td>
+          </tr>
+          <tr>
+            <td>Static tariffs first, dynamic later</td>
+            <td>We built and validated reconciliation against flat-rate tariffs first. Dynamic tariffs add a time-dependency layer — the correct tariff depends on the correct timestamp, which itself might be the thing that's wrong. Prove the simple case, then extend.</td>
+          </tr>
+          <tr>
+            <td>Descoped: real-time anomaly notifications</td>
+            <td>We deliberately didn't alert operators on every anomaly. Many minor irregularities don't affect the final figure and auto-correct without consequence; flooding operators with alerts would cause panic and erode confidence without being actionable. The right signal was "did the session bill correctly?" — not "was there noise in the packet stream?"</td>
+          </tr>
+          <tr>
+            <td>Held the line on launch speed</td>
+            <td>There was pressure to ship faster. I held the timeline: this system writes corrected values directly to live billing data in real time. Getting that wrong in production is worse than getting it slowly right — so we tested extensively before launch.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Outcomes</h2>
+      <div class="metrics-grid">
+        <div class="card">
+          <h2>Before</h2>
+          <div class="metric-row"><span>Resolution per case</span><span>2–3 hours, manual</span></div>
+          <div class="metric-row"><span>Anomaly share of support calls</span><span>~70%</span></div>
+          <div class="metric-row"><span>Revenue stuck in dispute</span><span>~5–10%</span></div>
+          <div class="metric-row"><span>Anomalous chargers (top client)</span><span>~500–600 of 1,500</span></div>
+        </div>
+        <div class="card">
+          <h2>After</h2>
+          <div class="metric-row after"><span>Resolution per case</span><span>0 (auto, pre-ticket)</span></div>
+          <div class="metric-row after"><span>Anomaly support calls</span><span>30–50% lower</span></div>
+          <div class="metric-row after"><span>Disputed transactions</span><span>Resolving cleanly</span></div>
+          <div class="metric-row after"><span>Rollout</span><span>A platform differentiator</span></div>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:16px">
+        The more meaningful signal is the one that's hard to measure: customers who <b>didn't call but
+        also didn't churn</b>. Renewal conversations got easier, and the system became a product
+        differentiator — we showed it to other clients as proof the platform self-corrects, which no
+        competitor was claiming at the time. For a client with ~1,500 chargers (500–600 historically
+        anomalous), recovering the 5–10% of transactions previously stuck in dispute is material
+        revenue.
+      </div>
+    </section>
+
+    <section>
+      <h2>Reflection</h2>
+      <div class="grid-2">
+        <article class="card">
+          <h2>What I'd do differently</h2>
+          <p>
+            Scope the guardrails earlier. Too much engineering time went to edge cases we hadn't mapped
+            in advance — what happens if the meter value <em>and</em> the timestamp are wrong at once,
+            what's the fallback. A proper failure-mode analysis up front would have moved those
+            conversations into a doc, not a sprint.
+          </p>
+          <p>
+            I'd also ship the <b>operator analytics layer alongside</b> the correction system, not
+            after. Clients could see billing was correct — but had no visibility into how many anomalies
+            were being caught, so the system was doing work they couldn't see.
+          </p>
+        </article>
+        <article class="card">
+          <h2>What it taught me</h2>
+          <p>
+            In financial systems, <b>trust is the product</b> — features sit on top of it. A platform
+            can have the best UX, app, and dashboard, and one persistent billing error undoes all of it.
+          </p>
+          <p>
+            An overcharged customer doesn't think "the charger glitched" — they think "this company
+            can't be trusted with my money." Getting the data right before it touches the customer isn't
+            a technical problem; it's the core product commitment.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <p class="footer">
+      Trust at Scale reframed billing from reactive dispute resolution to proactive, real-time
+      integrity — making every kWh auditable for an EV charging network and its enterprise operators.
+      Client details are anonymized; figures are rounded.
+    </p>
+  </main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="copy">© 2026 Swati Porwal</span>
+      <span class="footer-tag">Bengaluru · warm products, sharp platforms</span>
+    </div>
+    <div class="social">
+      <a href="https://linkedin.com/in/swatiporwal" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/swati145porwal" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:swatip25@iimklive.com">Email</a>
+      <a href="../Swati_Porwal_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</footer>
+<script src="../scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" role="img" aria-label="EV charging session  illustrative placeholder">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#121a28"/>
+      <stop offset="100%" stop-color="#0a1018"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" rx="36" fill="url(#bg2)"/>
+  <rect x="0" y="0" width="360" height="44" fill="rgba(0,0,0,0.2)"/>
+  <text x="28" y="88" fill="#F7F5EF" font-family="system-ui,sans-serif" font-size="20" font-weight="700">Charging</text>
+  <!-- ring progress -->
+  <circle cx="180" cy="260" r="88" fill="none" stroke="rgba(247,245,239,0.08)" stroke-width="14"/>
+  <circle cx="180" cy="260" r="88" fill="none" stroke="#FFB938" stroke-width="14" stroke-linecap="round"
+    stroke-dasharray="420" stroke-dashoffset="120" transform="rotate(-90 180 260)"/>
+  <text x="180" y="252" text-anchor="middle" fill="#FFB938" font-family="system-ui,sans-serif" font-size="42" font-weight="700">72%</text>
+  <text x="180" y="282" text-anchor="middle" fill="#8B93A0" font-family="system-ui,sans-serif" font-size="13">Battery</text>
+  <!-- stats -->
+  <rect x="40" y="380" width="130" height="72" rx="14" fill="rgba(21,24,29,0.9)" stroke="rgba(247,245,239,0.08)"/>
+  <text x="56" y="408" fill="#8B93A0" font-size="11" font-family="system-ui,sans-serif">Energy</text>
+  <text x="56" y="432" fill="#F7F5EF" font-size="18" font-weight="700" font-family="system-ui,sans-serif">18.4 kWh</text>
+  <rect x="190" y="380" width="130" height="72" rx="14" fill="rgba(21,24,29,0.9)" stroke="rgba(247,245,239,0.08)"/>
+  <text x="206" y="408" fill="#8B93A0" font-size="11" font-family="system-ui,sans-serif">Time left</text>
+  <text x="206" y="432" fill="#F7F5EF" font-size="18" font-weight="700" font-family="system-ui,sans-serif">~24 min</text>
+  <rect x="40" y="480" width="280" height="48" rx="14" fill="rgba(95,217,138,0.12)" stroke="rgba(95,217,138,0.35)"/>
+  <text x="180" y="510" text-anchor="middle" fill="#5FD98A" font-family="system-ui,sans-serif" font-size="14" font-weight="600">Session active</text>
+  <text x="180" y="618" text-anchor="middle" fill="#4E545E" font-family="system-ui,sans-serif" font-size="10" letter-spacing="0.06em">ILLUSTRATIVE · EV APP</text>
+</svg>

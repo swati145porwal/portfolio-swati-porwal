@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects — Swati Porwal</title>
+<meta name="description" content="Projects by Swati Porwal — enterprise B2B SaaS and B2C products at Kazam EV Tech, plus AI-native products built solo.">
+<link rel="canonical" href="https://portfolio-swati-porwal.netlify.app/projects.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Swati Porwal">
+<meta property="og:title" content="Projects — Swati Porwal">
+<meta property="og:description" content="Enterprise B2B platforms and B2C products from inside Kazam EV Tech, and AI-native products built solo, end to end.">
+<meta property="og:url" content="https://portfolio-swati-porwal.netlify.app/projects.html">
+<meta property="og:image" content="https://portfolio-swati-porwal.netlify.app/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects — Swati Porwal">
+<meta name="twitter:description" content="Enterprise B2B platforms and B2C products from inside Kazam, plus AI-native products built solo.">
+<meta name="twitter:image" content="https://portfolio-swati-porwal.netlify.app/images/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .project-card { scroll-margin-top: 88px; }
+
+  .projects-section { padding: 0 0 100px; border-top: none; }
+
+  .projects-hint {
+    text-align: center; font-size: 13px; color: var(--slate-dim);
+    margin-bottom: 32px; letter-spacing: 0.02em;
+  }
+
+  /* Bulleted stack — original card layout + amber dot */
+  .project-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .project-card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: linear-gradient(165deg, var(--surface), rgba(21,24,29,0.96));
+    overflow: hidden;
+    transition: border-color .35s var(--ease-out), box-shadow .35s var(--ease-out), transform .35s var(--ease-out);
+  }
+  .project-card:hover,
+  .project-card.is-expanded {
+    border-color: rgba(255,185,56,0.32);
+    box-shadow: var(--shadow-card);
+    transform: translateY(-2px);
+  }
+
+  .card-inner {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 168px;
+  }
+
+  .project-marker {
+    flex-shrink: 0;
+    align-self: center;
+    width: 9px;
+    height: 9px;
+    margin: 0 14px 0 18px;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 0 3px rgba(255,185,56,0.14);
+    transition: transform .25s var(--ease-out), box-shadow .25s var(--ease-out);
+  }
+  .project-card:hover .project-marker,
+  .project-card.is-expanded .project-marker {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 5px rgba(255,185,56,0.18);
+  }
+
+  /* Cover strip — portrait phone frame for apps, brand fill for Kazam */
+  .card-cover {
+    position: relative;
+    flex-shrink: 0;
+    align-self: stretch;
+    overflow: hidden;
+    background: var(--surface-2);
+    transition: width .45s var(--ease-out);
+  }
+
+  .card-cover.cover-brand {
+    width: 192px;
+    min-height: 168px;
+  }
+  .project-card:hover .card-cover.cover-brand,
+  .project-card.is-expanded .card-cover.cover-brand { width: 232px; }
+
+  .card-cover.cover-brand .cover-thumb {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    object-position: center;
+    padding: 8px 10px;
+  }
+  .card-cover.cover-brand.cover-kazam { background: linear-gradient(135deg, #2a1414, #120808); }
+
+  /* Mobile apps — tall phone frame, full screenshot visible */
+  .card-cover.cover-app {
+    width: 118px;
+    min-height: 168px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 10px 14px 16px;
+  }
+  .project-card:hover .card-cover.cover-app,
+  .project-card.is-expanded .card-cover.cover-app { width: 132px; }
+
+  .card-cover.cover-app .cover-media {
+    position: relative;
+    height: 100%;
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: 9 / 19.5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.08),
+      0 10px 32px rgba(0,0,0,0.38);
+    background: #0e1014;
+  }
+
+  .card-cover.cover-app .cover-media img,
+  .card-cover.cover-app .cover-media video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .card-cover.cover-app.cover-fridge { background: #f3f0ea; }
+  .card-cover.cover-app.cover-soul { background: #f6f0e8; }
+
+  .card-cover-soul .cover-media .cover-video {
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  .project-card:hover .card-cover-soul .cover-media .cover-video,
+  .project-card.is-expanded .card-cover-soul .cover-media .cover-video { opacity: 1; }
+
+  /* Desktop app — wide strip, show left panel */
+  .card-cover.cover-desktop {
+    width: 210px;
+    min-height: 168px;
+    background: #eef4fc;
+    padding: 0;
+  }
+  .project-card:hover .card-cover.cover-desktop,
+  .project-card.is-expanded .card-cover.cover-desktop { width: 248px; }
+
+  .card-cover.cover-desktop .cover-media {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  .card-cover.cover-desktop .cover-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: left center;
+  }
+
+  .cover-shade {
+    position: absolute; inset: 0; z-index: 1;
+    pointer-events: none;
+  }
+  .cover-shade.shade-dark {
+    background: linear-gradient(to right, rgba(11,13,16,0) 55%, rgba(21,24,29,0.95) 100%);
+  }
+  .cover-shade.shade-light {
+    background: linear-gradient(to right, transparent 72%, rgba(21,24,29,0.72) 100%);
+  }
+  .card-cover.cover-app .cover-shade.shade-light {
+    background: linear-gradient(to right, transparent 78%, rgba(21,24,29,0.5) 100%);
+  }
+  .card-cover.cover-desktop .cover-shade.shade-light {
+    background: linear-gradient(to right, transparent 62%, rgba(21,24,29,0.78) 100%);
+  }
+
+  .cover-badge {
+    position: absolute; top: 12px; left: 12px; z-index: 2;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+    color: var(--on-accent); background: var(--signal);
+    padding: 3px 9px; border-radius: 100px;
+  }
+  .cover-badge.solo { background: var(--paper); color: var(--on-accent); }
+
+  .card-cover.cover-ev {
+    width: 192px;
+    min-height: 168px;
+    background: linear-gradient(135deg, #15233a, #0a1018);
+    display: flex; align-items: center; justify-content: center;
+    padding: 12px 10px;
+    overflow: hidden;
+    position: relative;
+  }
+  .project-card:hover .card-cover.cover-ev,
+  .project-card.is-expanded .card-cover.cover-ev { width: 232px; }
+  .card-cover.cover-ev .cover-badge { z-index: 3; }
+
+  .card-body {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .card-head h3 {
+    font-family: var(--display); font-size: 17px; font-weight: 700;
+    letter-spacing: -0.012em; margin: 0;
+  }
+
+  .card-tease {
+    font-size: 13.5px; color: var(--slate); line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .card-stats-mini { display: flex; gap: 18px; flex-wrap: wrap; }
+  .card-stats-mini span {
+    font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--signal);
+  }
+  .card-stats-mini span em {
+    font-style: normal; font-family: var(--sans); font-weight: 500;
+    color: var(--slate); font-size: 11px; margin-left: 3px;
+  }
+
+  .card-expand-hint {
+    font-size: 11px; font-weight: 600; color: var(--slate-dim);
+    letter-spacing: 0.03em; margin-top: 10px;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .card-expand-hint::after {
+    content: '›'; font-size: 14px; display: inline-block;
+    transition: transform .25s ease;
+  }
+  .project-card:hover .card-expand-hint::after,
+  .project-card.is-expanded .card-expand-hint::after { transform: rotate(90deg); }
+
+  .card-expand {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    border-top: 0 solid var(--line);
+    transition:
+      max-height .55s var(--ease-out),
+      opacity .35s var(--ease-out) .06s,
+      border-top-width .3s var(--ease-out);
+  }
+  .project-card:hover .card-expand,
+  .project-card.is-expanded .card-expand {
+    max-height: 900px;
+    opacity: 1;
+    border-top-width: 1px;
+  }
+
+  .expand-content {
+    padding: 24px 32px 32px 29px;
+  }
+  .expand-content .status-line { margin-bottom: 12px; }
+  .expand-content .desc {
+    font-size: 15px; color: var(--slate); line-height: 1.7; margin-bottom: 20px;
+  }
+  .expand-content .pull-quote { font-size: 16px; margin-bottom: 20px; }
+  .expand-content .detail-grid {
+    grid-template-columns: repeat(3,1fr);
+    margin: 18px 0; padding: 18px 0; gap: 16px;
+  }
+  .expand-content .proof-strip { margin: 16px 0; }
+  .expand-content .tag-row { margin-bottom: 16px; }
+
+  .projects-section .empty-slot { margin-top: 16px; }
+
+  @media (max-width: 820px) {
+    .project-marker { margin: 0 10px 0 14px; }
+    .card-inner { min-height: 148px; }
+    .card-cover.cover-brand { width: 120px; min-height: 148px; }
+    .project-card:hover .card-cover.cover-brand,
+    .project-card.is-expanded .card-cover.cover-brand { width: 136px; }
+    .card-cover.cover-app { width: 96px; min-height: 148px; padding: 10px 8px 10px 12px; }
+    .project-card:hover .card-cover.cover-app,
+    .project-card.is-expanded .card-cover.cover-app { width: 108px; }
+    .card-cover.cover-desktop { width: 140px; min-height: 148px; }
+    .project-card:hover .card-cover.cover-desktop,
+    .project-card.is-expanded .card-cover.cover-desktop { width: 168px; }
+    .card-head h3 { font-size: 15px; }
+    .card-body { padding: 16px 18px; }
+    .expand-content { padding: 20px 20px 24px 25px; }
+    .expand-content .detail-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project-card, .card-cover, .card-expand { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="dot"></span>SWATI PORWAL</a>
+    <nav class="primary">
+      <a href="index.html">Home</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="page-head reveal">
+  <div class="wrap">
+    <div class="kicker">Projects</div>
+    <h1>Things I've <span class="highlight">shipped</span>.</h1>
+    <p>Enterprise B2B platforms and B2C products from inside Kazam, and AI-native products I've built solo, end to end.</p>
+  </div>
+</div>
+
+<section class="projects-section">
+  <div class="wrap">
+    <p class="projects-hint reveal">Tap or hover a card to expand the full case study</p>
+
+    <div class="project-grid">
+
+      <!-- Kazam Billing -->
+      <article class="project-card reveal" id="kazam-billing" tabindex="0">
+        <div class="card-inner">
+          <span class="project-marker" aria-hidden="true"></span>
+          <div class="card-cover cover-brand cover-kazam">
+            <img class="cover-thumb" src="images/kazam-cover.png" alt="Kazam billing integrity">
+            <div class="cover-shade shade-dark"></div>
+            <span class="cover-badge">B2B SaaS</span>
+          </div>
+          <div class="card-body">
+            <div class="card-head"><h3>Trust at Scale</h3></div>
+            <p class="card-tease">Real-time billing integrity engine for 10+ enterprise clients across 50+ network operators.</p>
+            <div class="card-stats-mini">
+              <span>10+<em>enterprise</em></span>
+              <span>30–50%<em>fewer disputes</em></span>
+              <span>2–3h→0<em>resolution</em></span>
+            </div>
+            <div class="card-expand-hint">Expand case study</div>
+          </div>
+        </div>
+        <div class="card-expand">
+          <div class="expand-content">
+              <div class="status-line"><span class="pulse"></span>Shipped · Kazam EV Tech</div>
+              <h3 style="font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-0.012em;margin:12px 0 10px">Trust at Scale: Making Every kWh Auditable</h3>
+              <p class="desc">A CMS-level auditor that cross-verifies every charging session against charger telemetry, payment records, and timestamps — auto-correcting anomalies before they reach a customer's bill.</p>
+              <blockquote class="pull-quote">"Data needs to be sacrosanct. If your chargers are sending incorrect data, your invoicing, auditing, and customer trust are all up for a toss."</blockquote>
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">Problem</div><div class="value">Mismatched charger logs silently broke billing and client trust.</div></div>
+                <div class="detail-item"><div class="label">System</div><div class="value">Always-on auditor reconciling firmware, CMS, and payment data in real time.</div></div>
+                <div class="detail-item"><div class="label">Outcome</div><div class="value">Manual resolution (2–3 hrs/case) dropped to near-zero; anomaly support volume down ~50%; protected the ~5–10% of revenue leaking into disputes.</div></div>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Enterprise SaaS</span><span class="tag">Billing</span><span class="tag">Real-time</span>
+              </div>
+              <div class="link-row">
+                <a href="case-studies/kazam-billing-case-study.html" target="_blank" rel="noopener">Full case study ↗</a>
+                <a href="https://www.linkedin.com/pulse/trust-scale-making-every-kwh-auditable-real-time-kazam-ev-adunc/" target="_blank" rel="noopener">Read the article ↗</a>
+              </div>
+            </div>
+        </div>
+      </article>
+
+      <!-- EV App -->
+      <article class="project-card reveal reveal-d1" id="ev-app" tabindex="0">
+        <div class="card-inner">
+          <span class="project-marker" aria-hidden="true"></span>
+          <div class="card-cover cover-ev">
+            <div class="ev-phone-stack" aria-hidden="true">
+              <div class="ev-phone ev-phone--back">
+                <div class="ev-phone-screen">
+                  <span class="ev-screen-label">Charging</span>
+                  <div class="ev-ring-wrap"><div class="ev-ring">72%</div></div>
+                  <div class="ev-screen-stat">Session<b>Active</b></div>
+                </div>
+              </div>
+              <div class="ev-phone ev-phone--front">
+                <div class="ev-phone-screen">
+                  <span class="ev-screen-label">Nearby</span>
+                  <span class="ev-screen-title">Find a charger</span>
+                  <div class="ev-screen-map">
+                    <span class="ev-pin main">⚡</span>
+                    <span class="ev-pin alt">⚡</span>
+                  </div>
+                  <div class="ev-screen-cta">Navigate</div>
+                </div>
+              </div>
+            </div>
+            <span class="cover-badge">B2B2C · Mobile</span>
+          </div>
+          <div class="card-body">
+            <div class="card-head"><h3>One Core, Fifty Brands</h3></div>
+            <p class="card-tease">Ground-up B2B2C app revamp — 45–50 white-label builds, EMEA &amp; SEA. Auto-charge, trip planning, configurable core.</p>
+            <div class="card-stats-mini">
+              <span>20%+<em>fewer UX tickets</em></span>
+              <span>0.5s→ms<em>load time</em></span>
+              <span>45–50<em>branded apps</em></span>
+            </div>
+            <div class="card-expand-hint">Expand case study</div>
+          </div>
+        </div>
+        <div class="card-expand">
+          <div class="expand-content">
+              <div class="status-line"><span class="pulse"></span>Shipped · EMEA &amp; SEA · iOS &amp; Android</div>
+              <h3 style="font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-0.012em;margin:12px 0 10px">One Core, Fifty Brands</h3>
+              <p class="desc">Ground-up revamp of a B2B2C consumer app for an EV charging network — the same core powers 45–50 separately branded App Store and Play Store builds. I owned discovery through launch with a squad of 2 designers, 3 engineers, 2 QA, and 1 support.</p>
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">Problem</div><div class="value">Inconsistent UI, ~0.5s loads at the charger, too many steps to start a session — and every fix required updating all 45–50 client builds through store review.</div></div>
+                <div class="detail-item"><div class="label">Solution</div><div class="value">Full flow redesign, auto-charge, trip planning with reliability signals, cost-before-charge, and a configurable plug-and-play core for white-label deployments.</div></div>
+                <div class="detail-item"><div class="label">Outcome</div><div class="value">20%+ fewer UX support tickets, load time to milliseconds on key interactions, ~5% lower crash rate, enterprise escalations on app quality stopped.</div></div>
+              </div>
+              <div class="tag-row">
+                <span class="tag">B2B2C</span><span class="tag">White-label</span><span class="tag">Auto-charge</span><span class="tag">Trip planning</span><span class="tag">iOS &amp; Android</span>
+              </div>
+              <div class="link-row">
+                <a href="case-studies/ev-app-revamp-case-study.html" target="_blank" rel="noopener">Full case study ↗</a>
+              </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Soul Journal -->
+      <article class="project-card reveal reveal-d2" id="soul-journal" tabindex="0" data-has-video>
+        <div class="card-inner">
+          <span class="project-marker" aria-hidden="true"></span>
+          <div class="card-cover cover-app cover-soul card-cover-soul">
+            <div class="cover-media">
+              <img class="cover-poster" src="images/soul-cover.png" alt="Soul Journal app">
+              <video class="cover-video" muted loop playsinline preload="none" poster="images/soul-cover.png" aria-hidden="true">
+                <source src="images/soul.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="cover-shade shade-light"></div>
+            <span class="cover-badge solo">Solo build</span>
+          </div>
+          <div class="card-body">
+            <div class="card-head"><h3>Soul Journal</h3></div>
+            <p class="card-tease">Privacy-first emotion journaling — no account, entries stay on your device.</p>
+            <div class="card-stats-mini">
+              <span>0<em>accounts</em></span>
+              <span>6<em>core feelings</em></span>
+              <span>100%<em>solo build</em></span>
+            </div>
+            <div class="card-expand-hint">Expand case study</div>
+          </div>
+        </div>
+        <div class="card-expand">
+          <div class="expand-content">
+              <div class="status-line"><span class="pulse amber"></span>Live · On-device entries</div>
+              <h3 style="font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-0.012em;margin:12px 0 10px">Soul Journal</h3>
+              <p class="desc">A two-layer emotion wheel for naming what you actually feel. Entries live only on your device — privacy as a constraint, not a feature.</p>
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">Problem</div><div class="value">Journaling tools ask you to trust a server with your most private thoughts.</div></div>
+                <div class="detail-item"><div class="label">Approach</div><div class="value">No account, no entry database — journals persist locally on the device.</div></div>
+                <div class="detail-item"><div class="label">How</div><div class="value">Six core feelings, each with granular nuance mapped beneath.</div></div>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Gemini</span><span class="tag">AI Studio</span><span class="tag">Open source</span>
+              </div>
+              <div class="link-row">
+                <a href="https://soul-journal-935552349296.us-west1.run.app" target="_blank" rel="noopener">Open the app ↗</a>
+                <a href="https://github.com/swati145porwal/Soul-Journal" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Fridge Chef -->
+      <article class="project-card reveal reveal-d3" id="fridge-chef" tabindex="0">
+        <div class="card-inner">
+          <span class="project-marker" aria-hidden="true"></span>
+          <div class="card-cover cover-app cover-fridge">
+            <div class="cover-media">
+              <img src="images/fc-slide-home.png" alt="Fridge Chef home screen">
+            </div>
+            <div class="cover-shade shade-light"></div>
+            <span class="cover-badge solo">Live product</span>
+          </div>
+          <div class="card-body">
+            <div class="card-head"><h3>Fridge Chef</h3></div>
+            <p class="card-tease">Ingredient-first Indian meal companion — pantry to recipe, weekly macros, WhatsApp cook handoff.</p>
+            <div class="card-stats-mini">
+              <span>183<em>pantry items</em></span>
+              <span>6<em>macro presets</em></span>
+              <span>4<em>diet modes</em></span>
+            </div>
+            <div class="card-expand-hint">Expand case study</div>
+          </div>
+        </div>
+        <div class="card-expand">
+          <div class="expand-content">
+              <div class="status-line"><span class="pulse amber"></span>Live · Next.js · Vercel</div>
+              <h3 style="font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-0.012em;margin:12px 0 10px">Fridge Chef</h3>
+              <p class="desc">A mobile-first meal companion that turns pantry ingredients into diet-aware Indian recipes — with macro tracking, weekly planning, and WhatsApp handoff to household cooks. Select what's in the fridge, get ranked matches, plan the week, compare kcal and protein to goals, share to WhatsApp, and order missing items via quick-commerce.</p>
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">The problem</div><div class="value">Recipe apps start with content, not context. Indian households need meals from what's already at home — respecting veg/vegan rules, allergies, macro goals, and cooks who work from WhatsApp instructions.</div></div>
+                <div class="detail-item"><div class="label">The approach</div><div class="value">Ingredient-first flow with a curated DB and multi-factor scoring on match, cuisine, health tags, allergens, and macro fit — instant, trusted results without AI dependency. Macro goals surfaced on the home screen at decision time.</div></div>
+                <div class="detail-item"><div class="label">The build</div><div class="value">5-tab core journey: select → match → plan → execute. WhatsApp share + Blinkit/Swiggy Instamart/Zepto deep links. Next.js 16, React 19, zero-login profiles, deployed on Vercel.</div></div>
+              </div>
+              <div class="tag-row">
+                <span class="tag">Next.js 16</span><span class="tag">React 19</span><span class="tag">Indian recipes</span><span class="tag">Macro tracking</span><span class="tag">WhatsApp</span><span class="tag">Vercel</span>
+              </div>
+              <div class="link-row">
+                <a href="https://fridge-chef-india.vercel.app" target="_blank" rel="noopener">Open the app ↗</a>
+                <a href="case-studies/fridge-chef-one-pager.html" target="_blank" rel="noopener">Product one-pager ↗</a>
+                <a href="https://github.com/swati145porwal/fridge-chef" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- TaskQuest -->
+      <article class="project-card reveal reveal-d4" id="taskquest" tabindex="0">
+        <div class="card-inner">
+          <span class="project-marker" aria-hidden="true"></span>
+          <div class="card-cover cover-desktop">
+            <div class="cover-media">
+              <img src="images/taskquest-screen.png" alt="TaskQuest login and dashboard">
+            </div>
+            <div class="cover-shade shade-light"></div>
+            <span class="cover-badge solo">Full-stack</span>
+          </div>
+          <div class="card-body">
+            <div class="card-head"><h3>TaskQuest Tracker</h3></div>
+            <p class="card-tease">Production full-stack app — React SPA, Express on Netlify Functions, Neon Postgres. Gamification on top.</p>
+            <div class="card-stats-mini">
+              <span>20+<em>API routes</em></span>
+              <span>8<em>DB tables</em></span>
+              <span>100%<em>serverless</em></span>
+            </div>
+            <div class="card-expand-hint">Expand case study</div>
+          </div>
+        </div>
+        <div class="card-expand">
+          <div class="expand-content">
+              <div class="status-line"><span class="pulse amber"></span>Live · Full-stack · Serverless</div>
+              <h3 style="font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-0.012em;margin:12px 0 10px">TaskQuest Tracker</h3>
+              <p class="desc">A gamified task tracker that turns daily routines into points, streaks, and rewards — shipped as a production full-stack app. React SPA on Netlify CDN, Express API bundled into a single serverless function, Neon Postgres for users, tasks, and sessions. Auth, guest mode, rewards shop, stats, and Google Calendar import — all solo.</p>
+              <div class="detail-grid">
+                <div class="detail-item"><div class="label">The problem</div><div class="value">To-do lists die without a feedback loop — and most side projects stop at the UI layer, never reaching production.</div></div>
+                <div class="detail-item"><div class="label">The approach</div><div class="value">Gamification layer (points, streaks, rewards shop) on a real backend: Passport auth, persistent sessions, 20+ API routes across 8 DB tables.</div></div>
+                <div class="detail-item"><div class="label">The build</div><div class="value">Monorepo — Vite + React frontend, Express API bundled to a 2.2 MB Netlify Function. Solved Neon serverless constraints, inline session table creation, and production build pipeline issues.</div></div>
+              </div>
+              <div class="tag-row">
+                <span class="tag">React</span><span class="tag">Express</span><span class="tag">Neon Postgres</span><span class="tag">Netlify Functions</span><span class="tag">TypeScript</span><span class="tag">Drizzle ORM</span>
+              </div>
+              <div class="link-row">
+                <a href="https://task-quest-tracker.netlify.app" target="_blank" rel="noopener">Open the app ↗</a>
+                <a href="case-studies/taskquest-case-study.html" target="_blank" rel="noopener">Product case study ↗</a>
+                <a href="case-studies/taskquest-one-pager.html" target="_blank" rel="noopener">Architecture one-pager ↗</a>
+                <a href="https://github.com/swati145porwal/TaskQuestTracker" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="empty-slot reveal">
+      <div class="big">+</div>
+      more products in build — check back soon
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="copy">© 2026 Swati Porwal</span>
+      <span class="footer-tag">Bengaluru · warm products, sharp platforms</span>
+    </div>
+    <div class="social">
+      <a href="https://linkedin.com/in/swatiporwal" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/swati145porwal" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:swatip25@iimklive.com">Email</a>
+      <a href="Swati_Porwal_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>

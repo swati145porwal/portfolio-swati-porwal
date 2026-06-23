@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskQuest Tracker — Product Case Study</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="case-study.css" />
+</head>
+<body class="case-study">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot"></span>SWATI PORWAL</a>
+    <nav class="primary">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" class="active">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<article class="page tq-doc">
+    <a class="back" href="../projects.html#taskquest">← Back to projects</a>
+
+    <header class="hero">
+      <p class="eyebrow">Product Case Study · Solo Build · 2026</p>
+      <h1>TaskQuest Tracker</h1>
+      <p class="lede">
+        How I designed and shipped a gamified task tracker that closes the motivation gap
+        left by traditional to-do apps — turning task completion into a feedback loop users
+        actually want to return to.
+      </p>
+      <div class="meta-row">
+        <div><strong>Role</strong>Product design & full-stack engineering</div>
+        <div><strong>Platform</strong>Web · Mobile-responsive</div>
+        <div><strong>Status</strong>Live in production</div>
+        <div><strong>Link</strong><a href="https://task-quest-tracker.netlify.app" class="cs-link">task-quest-tracker.netlify.app</a></div>
+      </div>
+    </header>
+
+    <!-- PROBLEM -->
+    <section>
+      <div class="problem-box">
+        <h2>Problem statement</h2>
+        <p>
+          People abandon to-do lists because <strong>completing a task feels identical to ignoring one</strong> —
+          a checkbox with no emotional payoff, no progress signal, and no reason to come back tomorrow.
+          Existing productivity tools optimize for capture and organization, not for the behavioral loop
+          that turns repeated action into habit.
+        </p>
+      </div>
+      <p class="muted" style="margin-top:16px;">
+        The core user pain: <em>"I write tasks down, but I don't feel rewarded when I finish them — so I stop opening the app."</em>
+      </p>
+      <h3>Who this is for</h3>
+      <p>
+        Individual users building daily routines — students, freelancers, and habit-seekers — who need
+        lightweight structure without enterprise project-management overhead. They want accountability
+        without guilt, and progress they can see.
+      </p>
+    </section>
+
+    <!-- SOLUTION -->
+    <section>
+      <h2>The solution</h2>
+      <p>
+        TaskQuest reframes daily tasks as <strong>quests</strong>. Every completion earns points, builds streaks,
+        and unlocks user-defined rewards — creating a closed motivation loop: task → points → reward → return.
+      </p>
+      <div class="callout">
+        <strong>Product thesis:</strong> If finishing a task triggers immediate visual feedback (points animation),
+        accumulates toward something personal (custom rewards), and shows up in a progress dashboard (stats + streak),
+        users have a reason to open the app again tomorrow.
+      </div>
+      <p>
+        The product ships as a full-stack web app: authenticated users get persistent tasks, points, and history
+        stored in Postgres; guest mode lets new users experience the loop instantly with zero signup friction.
+      </p>
+    </section>
+
+    <!-- WHY THIS APPROACH -->
+    <section>
+      <h2>Why this approach</h2>
+      <p class="muted" style="margin-bottom:20px;">
+        Three product bets that shaped every design and engineering decision.
+      </p>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="num">01</div>
+          <h3>Gamification, not guilt</h3>
+          <p>
+            Streaks and points reward consistency instead of punishing missed days.
+            The UI celebrates completion with animations — dopamine at the moment of action,
+            not a passive archive of undone items.
+          </p>
+        </div>
+        <div class="why-card">
+          <div class="num">02</div>
+          <h3>User-owned rewards</h3>
+          <p>
+            Pre-built badges lose meaning fast. Letting users define their own rewards
+            ("30 min Netflix", "coffee run") ties the system to intrinsic motivation —
+            they set the stakes that matter to them.
+          </p>
+        </div>
+        <div class="why-card">
+          <div class="num">03</div>
+          <h3>Try before you trust</h3>
+          <p>
+            Guest mode removes signup as a gate. Users can create tasks, earn points, and
+            feel the loop in under 60 seconds — registration becomes a save-progress step,
+            not a commitment hurdle.
+          </p>
+        </div>
+        <div class="why-card">
+          <div class="num">04</div>
+          <h3>Full-stack persistence</h3>
+          <p>
+            A local-only habit app can't sync across devices. Building auth, sessions, and
+            a real database means the product works as a daily tool — not a demo that resets
+            on refresh.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOP 3 FEATURES -->
+    <section>
+      <h2>Top 3 features — and why they matter</h2>
+      <div class="features tq-features">
+        <div class="feature">
+          <div class="feature-rank">1</div>
+          <div>
+            <h3>Points & completion loop</h3>
+            <p>
+              Each task carries a point value set by the user. Completing it triggers a points animation,
+              updates the running total, and logs the completion to history — instant, visible feedback
+              at the exact moment of action.
+            </p>
+            <p class="feature-why">
+              Why: Closes the motivation gap. Without immediate payoff, task apps are just lists.
+              Points make completion feel like progress, not housekeeping.
+            </p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-rank">2</div>
+          <div>
+            <h3>Custom rewards shop</h3>
+            <p>
+              Users create personal rewards with point costs — "Order takeout" for 50 points,
+              "Sleep in" for 100. Redeeming deducts points and logs the redemption, making the
+              economy tangible and self-directed.
+            </p>
+            <p class="feature-why">
+              Why: External motivation that actually sticks must be personal. Generic badges
+              don't work for everyone; user-defined rewards make the system adaptable to any lifestyle.
+            </p>
+          </div>
+        </div>
+        <div class="feature">
+          <div class="feature-rank">3</div>
+          <div>
+            <h3>Streaks + stats dashboard</h3>
+            <p>
+              A streak counter on the profile, weekly completion charts, top tasks by frequency,
+              and completion-rate metrics give users a longitudinal view of habit formation —
+              not just today's list.
+            </p>
+            <p class="feature-why">
+              Why: Habits form when people see patterns over time. Stats turn daily actions into
+              a narrative of improvement, giving users a reason to maintain streaks across days.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICS -->
+    <section>
+      <h2>Metrics & product scope</h2>
+      <p class="muted">
+        Shipped product metrics that define scope, depth, and the end-to-end user journey —
+        from first visit to persistent habit tracking.
+      </p>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-value">&lt;60s</div>
+          <div class="metric-label">Time to first quest</div>
+          <div class="metric-desc">Guest mode lets users create and complete a task without registration</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">7</div>
+          <div class="metric-label">Product surfaces</div>
+          <div class="metric-desc">Tasks, rewards, stats, history, profile, calendar, auth — full habit loop</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">20+</div>
+          <div class="metric-label">API endpoints</div>
+          <div class="metric-desc">Auth, CRUD, stats, streaks, calendar import — production backend</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">3</div>
+          <div class="metric-label">Motivation layers</div>
+          <div class="metric-desc">Points (immediate), rewards (medium-term), streaks (long-term)</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">8</div>
+          <div class="metric-label">Database tables</div>
+          <div class="metric-desc">Users, tasks, rewards, completions, sessions — persistent user state</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">100%</div>
+          <div class="metric-label">Serverless deploy</div>
+          <div class="metric-desc">Live on Netlify with zero dedicated server infrastructure</div>
+        </div>
+      </div>
+
+      <h3 >Outcome</h3>
+      <ul class="outcome-list">
+        <li>Shipped a production full-stack product solo — design, frontend, backend, database, and deployment</li>
+        <li>Registration and login work with persistent sessions; tasks survive page refresh and return visits</li>
+        <li>Guest mode converts curiosity into engagement before asking for account creation</li>
+        <li>Complete motivation loop live: create task → earn points → redeem reward → track streak → repeat</li>
+      </ul>
+    </section>
+
+    <!-- TECH NOTE -->
+    <section>
+      <h2>Technical execution (summary)</h2>
+      <p class="muted" style="font-size:14px;">
+        React + TypeScript frontend, Express API on Netlify Functions, Neon Postgres with Drizzle ORM,
+        Passport.js authentication, and TanStack Query for client state. Deployed serverless at
+        <a href="https://task-quest-tracker.netlify.app">task-quest-tracker.netlify.app</a>.
+        See the <a href="taskquest-one-pager.html">architecture one-pager</a> for deployment details.
+      </p>
+    </section>
+
+    <footer class="doc-footer">
+      <span>TaskQuest Tracker · Product case study by Swati Porwal</span>
+      <span>
+        <a href="https://task-quest-tracker.netlify.app">Live demo</a>
+        &nbsp;·&nbsp;
+        <a href="https://github.com/swati145porwal/TaskQuestTracker">GitHub</a>
+      </span>
+    </footer>
+  </article>
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="copy">© 2026 Swati Porwal</span>
+      <span class="footer-tag">Bengaluru · warm products, sharp platforms</span>
+    </div>
+    <div class="social">
+      <a href="https://linkedin.com/in/swatiporwal" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/swati145porwal" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:swatip25@iimklive.com">Email</a>
+      <a href="../Swati_Porwal_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</footer>
+<script src="../scripts.js"></script>
+</body>
+</html>

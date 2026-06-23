@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskQuest Tracker — Portfolio One-Pager</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="case-study.css" />
+</head>
+<body class="case-study">
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span class="dot"></span>SWATI PORWAL</a>
+    <nav class="primary">
+      <a href="../index.html">Home</a>
+      <a href="../projects.html" class="active">Projects</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<article class="page tq-one-pager">
+    <a class="back" href="../projects.html#taskquest">← Back to projects</a>
+
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Full-Stack · Serverless · Portfolio Case Study</p>
+        <h1>TaskQuest Tracker</h1>
+        <p class="tagline">A gamified task tracker that turns daily routines into points, streaks, and rewards — deployed as a production full-stack app on Netlify.</p>
+        <a class="live-link" href="https://task-quest-tracker.netlify.app" target="_blank" rel="noopener">
+          <span class="live-dot"></span>
+          task-quest-tracker.netlify.app
+        </a>
+      </div>
+      <div class="hero-meta">
+        <div><strong>Stack</strong> React · Express · Neon</div>
+        <div><strong>Deploy</strong> Netlify Functions</div>
+        <div><strong>Auth</strong> Passport + Postgres sessions</div>
+        <div><strong>Year</strong> 2026</div>
+      </div>
+    </header>
+
+    <div class="body">
+      <section class="col col-left">
+        <h2>Architecture</h2>
+        <div class="arch">
+          <div class="arch-row">
+            <div class="arch-box">Browser<br /><small style="font-weight:400;opacity:0.75">React SPA</small></div>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-row">
+            <div class="arch-box">Netlify CDN<br /><small style="font-weight:400;opacity:0.75">Static assets + SPA routing</small></div>
+          </div>
+          <div class="arch-arrow">↓ /api/*</div>
+          <div class="arch-row">
+            <div class="arch-box highlight">Netlify Function<br /><small style="font-weight:400">Express · api.cjs · serverless-http</small></div>
+          </div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-row">
+            <div class="arch-box">Neon Postgres<br /><small style="font-weight:400;opacity:0.75">Users · Tasks · Sessions</small></div>
+          </div>
+          <p class="arch-caption">Monorepo: Vite frontend + Express API bundled for serverless at build time</p>
+        </div>
+
+        <h2>Core Features</h2>
+        <ul class="features-list">
+          <li><strong>Task gamification</strong><span>Earn points and build streaks</span></li>
+          <li><strong>Rewards shop</strong><span>Redeem points for custom rewards</span></li>
+          <li><strong>Guest mode</strong><span>Try the app without an account</span></li>
+          <li><strong>Auth & sessions</strong><span>Register, login, persistent sessions</span></li>
+          <li><strong>Stats & history</strong><span>Track progress over time</span></li>
+          <li><strong>Calendar import</strong><span>Google Calendar integration</span></li>
+        </ul>
+      </section>
+
+      <section class="col">
+        <h2>Tech Stack</h2>
+        <div class="stack">
+          <span class="pill accent">React 18</span>
+          <span class="pill accent">TypeScript</span>
+          <span class="pill accent">Vite</span>
+          <span class="pill">Express</span>
+          <span class="pill">Drizzle ORM</span>
+          <span class="pill">Neon Postgres</span>
+          <span class="pill">Passport.js</span>
+          <span class="pill">TanStack Query</span>
+          <span class="pill">Tailwind CSS</span>
+          <span class="pill">Radix UI</span>
+          <span class="pill">Netlify Functions</span>
+          <span class="pill">esbuild</span>
+        </div>
+
+        <h2>Deployment Highlights</h2>
+        <ul class="challenges">
+          <li class="challenge">
+            <div class="challenge-title">Serverless Express on Netlify</div>
+            <div class="challenge-desc">Bundled the full Express API into a single CommonJS function (api.cjs) with lazy init — no Vite deps at runtime.</div>
+            <div class="challenge-fix">→ 2.2 MB self-contained function artifact</div>
+          </li>
+          <li class="challenge">
+            <div class="challenge-title">Session store in Lambda</div>
+            <div class="challenge-desc">connect-pg-simple tried to read table.sql from disk — unavailable in /var/task.</div>
+            <div class="challenge-fix">→ Inline SQL session table creation via Neon pool</div>
+          </li>
+          <li class="challenge">
+            <div class="challenge-title">Neon + serverless constraints</div>
+            <div class="challenge-desc">WebSocket DB driver and multi-statement queries fail in Netlify functions.</div>
+            <div class="challenge-fix">→ poolQueryViaFetch + split SQL statements</div>
+          </li>
+          <li class="challenge">
+            <div class="challenge-title">Build pipeline</div>
+            <div class="challenge-desc">NODE_ENV=production skipped devDependencies needed by Vite/esbuild.</div>
+            <div class="challenge-fix">→ NPM_CONFIG_PRODUCTION=false in netlify.toml</div>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value">7</div>
+        <div class="stat-label">App pages</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">20+</div>
+        <div class="stat-label">API routes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">8</div>
+        <div class="stat-label">DB tables</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">Serverless</div>
+      </div>
+    </div>
+
+    <footer class="doc-footer">
+      <span>TaskQuest Tracker · Built & deployed by Swati Porwal</span>
+      <span>
+        <a href="https://github.com/swati145porwal/TaskQuestTracker" target="_blank" rel="noopener">GitHub</a>
+        &nbsp;·&nbsp;
+        <a href="https://task-quest-tracker.netlify.app" target="_blank" rel="noopener">Live demo</a>
+      </span>
+    </footer>
+  </article>
+<footer>
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="copy">© 2026 Swati Porwal</span>
+      <span class="footer-tag">Bengaluru · warm products, sharp platforms</span>
+    </div>
+    <div class="social">
+      <a href="https://linkedin.com/in/swatiporwal" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/swati145porwal" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:swatip25@iimklive.com">Email</a>
+      <a href="../Swati_Porwal_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </div>
+  </div>
+</footer>
+<script src="../scripts.js"></script>
+</body>
+</html>
